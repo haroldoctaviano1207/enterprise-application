@@ -1,0 +1,57 @@
+# =========================================================================
+# Visual Studio & .NET Build Outputs
+# =========================================================================
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Xx]64/
+[Xx]86/
+b囊/
+obj/
+bin/
+*.pdb
+*.exe
+*.dll
+
+# =========================================================================
+# Custom / External Libraries Safe-Whitelisting
+# This ensures a root level '/lib' folder is tracked despite rules above.
+# =========================================================================
+!/lib/
+!/lib/**
+!/[Ll]ibraries/
+!/[Ll]ibraries/**
+
+# =========================================================================
+# Visual Studio Tooling & User Settings
+# =========================================================================
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# =========================================================================
+# API Configuration, Secrets, & Environment Files
+# =========================================================================
+appsettings.Development.json
+appsettings.Local.json
+*.env
+.env.*
+secrets.json
+.kusto
+
+# =========================================================================
+# Package Manager Directories
+# =========================================================================
+.nuget/
+packages/
+*.nuget.props
+*.nuget.targets
+
+# =========================================================================
+# Operating System Files
+# =========================================================================
+[Th]umbs.db
+*.DS_Store

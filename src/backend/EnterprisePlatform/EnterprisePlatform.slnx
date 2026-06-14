@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/BuildingBlocks/">
+    <Project Path="BuildingBlocks/Application/Application.csproj" />
+    <Project Path="BuildingBlocks/Domain/Domain.csproj" />
+    <Project Path="BuildingBlocks/Infrastructure/Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/ApplicationService/">
+    <Project Path="Services/ApplicationService/Api/Api.csproj" />
+    <Project Path="Services/ApplicationService/Application/Application.csproj" />
+    <Project Path="Services/ApplicationService/Domain/Domain.csproj" />
+    <Project Path="Services/ApplicationService/Infrastructure/Infrastructure.csproj" />
+  </Folder>
+</Solution>
