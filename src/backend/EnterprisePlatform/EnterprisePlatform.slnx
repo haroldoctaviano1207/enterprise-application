@@ -1,14 +1,16 @@
 <Solution>
   <Folder Name="/BuildingBlocks/">
-    <Project Path="BuildingBlocks/Application/Application.csproj" />
-    <Project Path="BuildingBlocks/Domain/Domain.csproj" />
-    <Project Path="BuildingBlocks/Infrastructure/Infrastructure.csproj" />
+    <Project Path="BuildingBlocks/Application/EP.BuildingBlocks.Application.csproj" />
+    <Project Path="BuildingBlocks/Domain/EP.BuildingBlocks.Domain.csproj" />
+    <Project Path="BuildingBlocks/Infrastructure/EP.BuildingBlocks.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/ApplicationService/">
-    <Project Path="Services/ApplicationService/Api/Api.csproj" />
-    <Project Path="Services/ApplicationService/Application/Application.csproj" />
-    <Project Path="Services/ApplicationService/Domain/Domain.csproj" />
-    <Project Path="Services/ApplicationService/Infrastructure/Infrastructure.csproj" />
+    <Project Path="Services/ApplicationService/Api/Ep.ApplicationService.Api.csproj" />
+    <Project Path="Services/ApplicationService/Application.Test/EP.ApplicationService.Application.Test.csproj" Id="3e48676f-6fe9-4528-b23a-6819c337c687" />
+    <Project Path="Services/ApplicationService/Application/EP.ApplicationService.Application.csproj" />
+    <Project Path="Services/ApplicationService/Domain.Test/EP.ApplicationService.Domain.Test.csproj" Id="8de4be50-a029-4649-ae78-42e8ff6a8783" />
+    <Project Path="Services/ApplicationService/Domain/EP.ApplicationService.Domain.csproj" />
+    <Project Path="Services/ApplicationService/Infrastructure/EP.ApplicationService.Infrastructure.csproj" />
   </Folder>
 </Solution>

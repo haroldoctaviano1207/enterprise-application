@@ -1,53 +1,46 @@
+using EP.BuildingBlocks.Domain;
+using EP.BuildingBlocks.Infrastructure;
+using EP.ApplicationService.Domain.Agregates;
 
-namespace Api
+var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration.GetConnectionString("EventStore")
+    ?? throw new InvalidOperationException("EventStore connection string is required.");
+
+builder.Services.AddApplicationServiceInfrastructure(connectionString);
+
+var app = builder.Build();
+
+app.MapPost("/test/create", async (IEventStoreRepository<Application> repo) =>
 {
-    public class Program
+    var application = Application.Create("John Smith", "LoanApplication");
+    await repo.SaveAsync(application);
+
+    return Results.Ok(new { id = application.Id, status = application.Status.ToString() });
+});
+
+app.MapPost("/test/{id}/submit", async (Guid id, IEventStoreRepository<Application> repo) =>
+{
+    var application = await repo.LoadAsync(id);
+    application.Submit("test-user");
+    await repo.SaveAsync(application);
+
+    return Results.Ok(new { id = application.Id, status = application.Status.ToString() });
+});
+
+app.MapGet("/test/{id}", async (Guid id, IEventStoreRepository<Application> repo) =>
+{
+    var application = await repo.LoadAsync(id);
+
+    return Results.Ok(new
     {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
+        id = application.Id,
+        applicantName = application.ApplicantName,
+        status = application.Status.ToString(),
+        version = application.Version
+    });
+});
 
-            // Add services to the container.
-            builder.Services.AddAuthorization();
+app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
 
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
-
-            app.UseHttpsRedirection();
-
-            app.UseAuthorization();
-
-            var summaries = new[]
-            {
-                "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-            };
-
-            app.MapGet("/weatherforecast", (HttpContext httpContext) =>
-            {
-                var forecast = Enumerable.Range(1, 5).Select(index =>
-                    new WeatherForecast
-                    {
-                        Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                        TemperatureC = Random.Shared.Next(-20, 55),
-                        Summary = summaries[Random.Shared.Next(summaries.Length)]
-                    })
-                    .ToArray();
-                return forecast;
-            })
-            .WithName("GetWeatherForecast")
-            .WithOpenApi();
-
-            app.Run();
-        }
-    }
-}
+app.Run();
