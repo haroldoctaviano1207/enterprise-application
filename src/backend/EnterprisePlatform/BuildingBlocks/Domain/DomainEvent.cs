@@ -10,6 +10,6 @@ namespace EP.BuildingBlocks.Domain
     {
         public Guid EventId { get; init; } = Guid.NewGuid();
         public DateTime OccurredOn { get; init; } = DateTime.UtcNow;
-        public abstract string EventType { get; } // => GetType().Name;
+        public abstract string EventType { get; }
     }
 }

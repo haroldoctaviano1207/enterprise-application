@@ -11,7 +11,7 @@ namespace EP.BuildingBlocks.Domain
         public Guid Id { get; protected set; }
         public int Version { get; private set; } = -1;
 
-        private readonly List<IDomainEvent> _uncommittedEvents = [];
+        private readonly List<IDomainEvent> _uncommittedEvents = new();
 
         public IReadOnlyList<IDomainEvent> GetUncommittedEvents() => _uncommittedEvents.AsReadOnly();
 
@@ -30,7 +30,7 @@ namespace EP.BuildingBlocks.Domain
                 ApplyEvent(@event);
                 Version++;
             }
-        }
+        }   
 
         protected abstract void ApplyEvent(IDomainEvent @event);
     }
