@@ -1,0 +1,6 @@
+@EP.NotificationService.Api_HostAddress = http://localhost:5224
+
+GET {{EP.NotificationService.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -13,4 +13,10 @@
     <Project Path="Services/ApplicationService/Domain/EP.ApplicationService.Domain.csproj" />
     <Project Path="Services/ApplicationService/Infrastructure/EP.ApplicationService.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/Services/NotificationService/">
+    <Project Path="Services/NotificationService/EP.NotificationService.Api/EP.NotificationService.Api.csproj" />
+    <Project Path="Services/NotificationService/EP.NotificationService.Application/EP.NotificationService.Application.csproj" />
+    <Project Path="Services/NotificationService/EP.NotificationService.Domain/EP.NotificationService.Domain.csproj" />
+    <Project Path="Services/NotificationService/EP.NotificationService.Infrastructure/EP.NotificationService.Infrastructure.csproj" />
+  </Folder>
 </Solution>

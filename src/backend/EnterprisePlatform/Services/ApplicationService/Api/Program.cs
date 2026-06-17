@@ -1,46 +1,45 @@
-using EP.BuildingBlocks.Domain;
-using EP.BuildingBlocks.Infrastructure;
-using EP.ApplicationService.Domain.Agregates;
+using Carter;
+using EP.ApplicationService.Api.Middleware;
+using EP.ApplicationService.Application;
+using EP.ApplicationService.Infrastructure;
+using EP.BuildingBlocks.Domain.IntegrationEvents;
+using EP.BuildingBlocks.Infrastructure.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("EventStore")
     ?? throw new InvalidOperationException("EventStore connection string is required.");
 
-builder.Services.AddApplicationServiceInfrastructure(connectionString);
+builder.Services.AddApplicationServices();
+builder.Services.AddApplicationServiceInfrastructure(connectionString, rabbit =>
+{
+    rabbit.HostName = builder.Configuration["RabbitMq:HostName"] ?? "localhost";
+    rabbit.UserName = builder.Configuration["RabbitMq:UserName"] ?? "guest";
+    rabbit.Password = builder.Configuration["RabbitMq:Password"] ?? "guest";
+});
+
+builder.Services.AddCarter();
 
 var app = builder.Build();
 
-app.MapPost("/test/create", async (IEventStoreRepository<Application> repo) =>
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.MapCarter();
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", service = "ApplicationService", timestamp = DateTime.UtcNow }));
+app.MapGet("/test/rabbit", (IMessagePublisher publisher) =>
 {
-    var application = Application.Create("John Smith", "LoanApplication");
-    await repo.SaveAsync(application);
-
-    return Results.Ok(new { id = application.Id, status = application.Status.ToString() });
-});
-
-app.MapPost("/test/{id}/submit", async (Guid id, IEventStoreRepository<Application> repo) =>
-{
-    var application = await repo.LoadAsync(id);
-    application.Submit("test-user");
-    await repo.SaveAsync(application);
-
-    return Results.Ok(new { id = application.Id, status = application.Status.ToString() });
-});
-
-app.MapGet("/test/{id}", async (Guid id, IEventStoreRepository<Application> repo) =>
-{
-    var application = await repo.LoadAsync(id);
-
-    return Results.Ok(new
+    try
     {
-        id = application.Id,
-        applicantName = application.ApplicantName,
-        status = application.Status.ToString(),
-        version = application.Version
-    });
+        publisher.PublishAsync(new ApplicationApprovedIntegrationEvent
+        {
+            ApplicationId = Guid.NewGuid(),
+            ApplicantName = "Test",
+            ApprovedBy = "test-user"
+        });
+        return Results.Ok("Published");
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem(ex.Message);
+    }
 });
-
-app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
-
 app.Run();
