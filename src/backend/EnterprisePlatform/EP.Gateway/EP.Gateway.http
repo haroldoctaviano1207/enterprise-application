@@ -1,0 +1,6 @@
+@EP.Gateway_HostAddress = http://localhost:5152
+
+GET {{EP.Gateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
