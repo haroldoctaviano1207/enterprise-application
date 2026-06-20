@@ -1,0 +1,111 @@
+{
+  "realm": "enterprise-platform",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "Applicant",
+        "description": "Can create and submit applications"
+      },
+      {
+        "name": "Reviewer",
+        "description": "Can review, approve, and reject applications"
+      },
+      {
+        "name": "Admin",
+        "description": "Full platform access"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "platform-api",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "platform-api-secret",
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": false,
+      "redirectUris": [ "*" ],
+      "webOrigins": [ "*" ],
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true
+    },
+{
+  "clientId": "platform-ui",
+  "enabled": true,
+  "publicClient": true,
+  "directAccessGrantsEnabled": true,
+  "redirectUris": [
+    "http://localhost:4200/*",
+    "http://localhost:4201/*"
+  ],
+  "webOrigins": [
+    "http://localhost:4200",
+    "http://localhost:4201"
+  ],
+  "protocol": "openid-connect",
+  "standardFlowEnabled": true,
+  "protocolMappers": [
+    {
+      "name": "platform-api-audience",
+      "protocol": "openid-connect",
+      "protocolMapper": "oidc-audience-mapper",
+      "consentRequired": false,
+      "config": {
+        "included.client.audience": "platform-api",
+        "id.token.claim": "false",
+        "access.token.claim": "true"
+      }
+    }
+  ]
+}
+  ],
+  "users": [
+    {
+      "username": "applicant1",
+      "enabled": true,
+      "email": "applicant1@platform.local",
+      "firstName": "John",
+      "lastName": "Smith",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [ "Applicant" ]
+    },
+    {
+      "username": "reviewer1",
+      "enabled": true,
+      "email": "reviewer1@platform.local",
+      "firstName": "Jane",
+      "lastName": "Reviewer",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [ "Reviewer" ]
+    },
+    {
+      "username": "admin1",
+      "enabled": true,
+      "email": "admin1@platform.local",
+      "firstName": "Admin",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [ "Admin" ]
+    }
+  ]
+}

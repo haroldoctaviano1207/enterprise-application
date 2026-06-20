@@ -1,18 +1,29 @@
-﻿using EP.BuildingBlocks.Domain;
+﻿using EP.BuildingBlocks.Application.Auth;
+using EP.BuildingBlocks.Domain;
+using EP.BuildingBlocks.Infrastructure.Auth;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
 
 namespace EP.BuildingBlocks.Infrastructure.EventStore
 {
+
     public class EventStoreRepository<T> : IEventStoreRepository<T> where T : AggregateRoot
     {
         private readonly EventStoreDbContext _context;
         private readonly IEventSerializer _serializer;
+        private readonly IEventDispatcher _dispatcher;
+        private readonly ICurrentUser _currentUser;
 
-        public EventStoreRepository(EventStoreDbContext context, IEventSerializer serializer)
+        public EventStoreRepository(
+            EventStoreDbContext context,
+            IEventSerializer serializer,
+            IEventDispatcher dispatcher,
+            ICurrentUser currentUser)
         {
             _context = context;
             _serializer = serializer;
+            _dispatcher = dispatcher;
+            _currentUser = currentUser;
         }
 
         public async Task<T> LoadAsync(Guid aggregateId, CancellationToken ct = default)
@@ -53,7 +64,7 @@ namespace EP.BuildingBlocks.Infrastructure.EventStore
                 Data = _serializer.Serialize(e),
                 Metadata = _serializer.SerializeMetadata(new EventMetadata
                 {
-                    TriggeredBy = "system" //temp
+                    TriggeredBy = _currentUser.Username
                 }),
                 Timestamp = DateTime.UtcNow
             }).ToList();
@@ -68,6 +79,8 @@ namespace EP.BuildingBlocks.Infrastructure.EventStore
             {
                 throw new ConcurrencyException(aggregate.Id, ex);
             }
+
+            await _dispatcher.DispatchAsync(uncommittedEvents, ct);
 
             aggregate.ClearUncommittedEvents();
         }
