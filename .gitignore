@@ -38,8 +38,7 @@ obj/
 # =========================================================================
 # API Configuration, Secrets, & Environment Files
 # =========================================================================
-appsettings.Development.json
-appsettings.Local.json
+# appsettings.Development.json
 .env
 .env.*
 secrets.json
@@ -71,6 +70,11 @@ docker-compose.override.yml
 # =========================================================================
 [Th]umbs.db
 *.DS_Store
+
+# =========================================================================
+# EF Core Migrations - Keep tracked (do NOT ignore)
+# =========================================================================
+!**/Migrations/
 
 # =========================================================================
 # Test Results

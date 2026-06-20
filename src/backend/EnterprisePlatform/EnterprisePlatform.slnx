@@ -4,8 +4,13 @@
     <Project Path="BuildingBlocks/Domain/EP.BuildingBlocks.Domain.csproj" />
     <Project Path="BuildingBlocks/Infrastructure/EP.BuildingBlocks.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/infrastructure/" />
+  <Folder Name="/infrastructure/keycloak/">
+    <File Path="platform-realm.json" />
+  </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/ApplicationService/">
+    <File Path="Dockerfile" />
     <Project Path="Services/ApplicationService/Api/Ep.ApplicationService.Api.csproj" />
     <Project Path="Services/ApplicationService/Application.Test/EP.ApplicationService.Application.Test.csproj" Id="3e48676f-6fe9-4528-b23a-6819c337c687" />
     <Project Path="Services/ApplicationService/Application/EP.ApplicationService.Application.csproj" />
@@ -13,4 +18,11 @@
     <Project Path="Services/ApplicationService/Domain/EP.ApplicationService.Domain.csproj" />
     <Project Path="Services/ApplicationService/Infrastructure/EP.ApplicationService.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/Services/NotificationService/">
+    <Project Path="Services/NotificationService/EP.NotificationService.Api/EP.NotificationService.Api.csproj" />
+    <Project Path="Services/NotificationService/EP.NotificationService.Application/EP.NotificationService.Application.csproj" />
+    <Project Path="Services/NotificationService/EP.NotificationService.Domain/EP.NotificationService.Domain.csproj" />
+    <Project Path="Services/NotificationService/EP.NotificationService.Infrastructure/EP.NotificationService.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="EP.Gateway/EP.Gateway.csproj" Id="d6dbec00-9f2b-4b52-842e-cea1aef33e85" />
 </Solution>
